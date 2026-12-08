@@ -71,6 +71,7 @@ class DatabaseSeeder extends Seeder
             $message->author()->associate($author);
             $message->created_at = $startedAt->copy()->addMinutes($index * 20);
             $message->save();
+            $item->markReadBy($author);
             $item->last_activity_at = $message->created_at;
         }
 

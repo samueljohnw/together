@@ -15,7 +15,7 @@ class ItemResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @return array{id: int, kind: string, title: string, preview: string|null, last_response_at: string|null, closed_at: string|null, closed_by: string|null, messages?: mixed}
+     * @return array{id: int, kind: string, title: string, preview: string|null, is_unread: bool, last_response_at: string|null, closed_at: string|null, closed_by: string|null, messages?: mixed}
      */
     public function toArray(Request $request): array
     {
@@ -24,6 +24,7 @@ class ItemResource extends JsonResource
             'kind' => $this->kind->value,
             'title' => $this->title,
             'preview' => $this->previewFor($request),
+            'is_unread' => $this->isUnreadFor($request->user()),
             'last_response_at' => $this->latestMessage?->created_at?->toIso8601String(),
             'closed_at' => $this->closed_at?->toIso8601String(),
             'closed_by' => $this->closedBy?->nameFor($request->user()),

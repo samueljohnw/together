@@ -7,6 +7,7 @@ A small, private shared space for a household: **to-dos** and **threads**, each 
 - **To-dos and threads.** Add either from the home page. Each one opens a chat window where members reply and attach files.
 - **Photos and videos.** Images and videos show as thumbnails in the chat and open in an on-site viewer. Videos play with full controls and seeking. Other files download.
 - **Close and re-open.** Closing a to-do or thread (after a confirmation) moves it to **Account › Closed Items**, with its full history. Re-open it from there at any time.
+- **Unread markers.** A to-do or thread you have not opened yet, or that has a reply you have not seen, gets a dot, and the **Threads** and **To-Do** headings show how many are waiting. Opening it clears the marker for you only.
 - **Live updates.** An open page checks for the other person's changes every 5 seconds.
 - **Push notifications.** Each member can turn on Web Push per device from **Account › Members** to get an alert when someone else adds or replies.
 - **Search** across open to-dos and threads, and separately across closed items.
@@ -82,6 +83,7 @@ Inline viewing supports JPEG, PNG, GIF, WebP and AVIF images, and MP4, WebM, MOV
 ### How it fits together
 
 - To-dos and threads share one `items` table (`App\Enums\ItemKind`). Messages belong to an item, and each message is either text or a single attachment.
+- `item_reads` keeps, for each member and item, the newest message that member has seen. An item is unread for a member with no row or with a newer message. Creating an item, posting in it, or loading it (`GET /items/{item}`, which the open window polls) moves the mark.
 - The pages are Blade shells that embed their starting data as JSON. `resources/js/app.js` renders the UI and talks to small JSON endpoints (`/items`, `/items/{item}/messages`, `/closed-items/{item}`) that return API resources.
 - Routes live in `routes/web.php` and are all behind the `auth` middleware except sign-in.
 

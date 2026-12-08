@@ -13,7 +13,7 @@ class AccountController extends Controller
     public function show(Request $request): View
     {
         $closedItems = Item::closed()
-            ->with(['latestMessage.author', 'closedBy'])
+            ->with(['latestMessage.author', 'closedBy', 'reads'])
             ->latest('closed_at')
             ->latest('id')
             ->get();

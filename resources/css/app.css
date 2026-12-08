@@ -31,6 +31,8 @@
     --color-primary: #55704e;
     --color-primary-hover: #618058;
     --color-danger: #e88f85;
+    /* Orange for what a member has not seen yet: the count bubbles and the dot on unread rows. Dark text sits on it. */
+    --color-unread: #f2903c;
 
     /* Member avatars: the signed-in member, then everyone else. */
     --color-avatar-you: #4b3c2e;

@@ -42,6 +42,7 @@ class ItemMessageController extends Controller
             }
 
             $item->forceFill(['last_activity_at' => now()])->save();
+            $item->markReadBy($author);
 
             return $messages;
         });

@@ -444,6 +444,10 @@ function initWorkspace(startingItems) {
     const threadEmpty = document.querySelector('[data-thread-empty]');
     const todoList = document.querySelector('[data-todo-list]');
     const todoEmpty = document.querySelector('[data-todo-empty]');
+    const unreadCounts = {
+        thread: document.querySelector('[data-unread-count="thread"]'),
+        todo: document.querySelector('[data-unread-count="todo"]'),
+    };
     const workspaceSearch = document.querySelector('[data-workspace-search]');
     const workspaceSearchResults = document.querySelector('[data-search-results]');
     const workspaceSearchContainer = document.querySelector('[data-search-container]');
@@ -491,7 +495,7 @@ function initWorkspace(startingItems) {
         row.dataset.itemId = String(item.id);
         row.setAttribute('role', isThread ? 'button' : 'listitem');
         row.setAttribute('tabindex', '0');
-        row.setAttribute('aria-label', isThread ? `Open ${item.title} chat` : `Open ${item.title}`);
+        row.setAttribute('aria-label', `${isThread ? `Open ${item.title} chat` : `Open ${item.title}`}${item.is_unread ? ', unread' : ''}`);
         row.className = isThread
             ? 'cursor-pointer px-4 py-4 transition hover:bg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/60'
             : 'group flex cursor-pointer gap-3.5 bg-surface px-5 py-5 transition hover:bg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/60 sm:px-6';
@@ -502,13 +506,20 @@ function initWorkspace(startingItems) {
         const heading = document.createElement('h4');
 
         if (isThread) {
-            heading.className = 'text-[14px] font-medium text-ink-soft';
+            heading.className = `text-[14px] ${item.is_unread ? 'font-semibold text-ink' : 'font-medium text-ink-soft'}`;
             heading.textContent = item.title;
         } else {
             const title = document.createElement('span');
-            title.className = 'text-[15px] font-medium leading-5 text-ink';
+            title.className = `text-[15px] leading-5 text-ink ${item.is_unread ? 'font-semibold' : 'font-medium'}`;
             title.textContent = item.title;
             heading.append(title);
+        }
+
+        if (item.is_unread) {
+            const unreadDot = document.createElement('span');
+            unreadDot.className = 'mr-2 inline-block h-2 w-2 rounded-full bg-unread align-middle';
+            unreadDot.setAttribute('aria-hidden', 'true');
+            heading.prepend(unreadDot);
         }
 
         const preview = document.createElement('p');
@@ -562,19 +573,45 @@ function initWorkspace(startingItems) {
             if (empty) {
                 empty.hidden = rows.length > 0;
             }
+
+            renderUnreadCount(kind);
         });
 
-        renderWorkspaceSearch(workspaceSearch?.value ?? '');
+        // Only an open results list is refreshed, so a re-render never brings back one the user has dismissed.
+        if (workspaceSearchResults && !workspaceSearchResults.hidden) {
+            renderWorkspaceSearch(workspaceSearch?.value ?? '');
+        }
+    }
+
+    function renderUnreadCount(kind) {
+        const bubble = unreadCounts[kind];
+
+        if (!bubble) {
+            return;
+        }
+
+        const count = items.filter((item) => item.kind === kind && item.is_unread).length;
+        bubble.hidden = count === 0;
+        bubble.querySelector('[data-unread-count-value]').textContent = count > 99 ? '99+' : String(count);
+    }
+
+    /**
+     * The item in the open window is being read right now. Its window request is what tells the server so,
+     * and the list request can be answered first, so the list is corrected here instead of waiting a poll.
+     */
+    function withOpenItemRead(list) {
+        return list.map((item) => (item.id === activeItemId && item.is_unread ? { ...item, is_unread: false } : item));
     }
 
     function setItems(nextItems) {
-        const nextSignature = JSON.stringify(nextItems);
+        const readItems = withOpenItemRead(nextItems);
+        const nextSignature = JSON.stringify(readItems);
 
         if (nextSignature === itemsSignature) {
             return;
         }
 
-        items = nextItems;
+        items = readItems;
         itemsSignature = nextSignature;
         renderLists();
     }
@@ -621,6 +658,7 @@ function initWorkspace(startingItems) {
         activeKind = summary.kind;
         activeMessagesSignature = null;
         lastTrigger = trigger;
+        setItems(items);
         view.title.textContent = summary.title;
         view.messages.replaceChildren();
         showError(view.error, null);
@@ -666,6 +704,7 @@ function initWorkspace(startingItems) {
         }
 
         const view = windows[activeKind];
+        const id = activeItemId;
         view.root.hidden = true;
         view.root.classList.remove('flex');
         document.body.classList.remove('overflow-hidden');
@@ -673,8 +712,10 @@ function initWorkspace(startingItems) {
         activeKind = null;
         activeMessagesSignature = null;
 
-        if (restoreFocus && lastTrigger?.isConnected) {
-            lastTrigger.focus();
+        if (restoreFocus) {
+            // The lists re-render while a window is open, which replaces the row that opened it.
+            const trigger = lastTrigger?.isConnected ? lastTrigger : document.querySelector(`[data-item-id="${id}"]`);
+            trigger?.focus();
         }
     }
 

@@ -35,8 +35,9 @@
                         <section id="threads" class="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_2px_10px_rgba(34,40,30,0.025)]">
                             <div class="flex items-center justify-between border-b border-line px-5 py-4">
                                 <button type="button" data-mobile-accordion-toggle aria-controls="threads-content" aria-expanded="false" class="flex w-full items-center justify-between text-left md:cursor-default">
-                                    <span class="flex items-center gap-2.5">
+                                    <span class="flex min-h-7 items-center gap-2.5">
                                         <h3 class="text-[17px] font-semibold tracking-[-0.02em]">Threads</h3>
+                                        <span data-unread-count="thread" hidden class="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-unread px-2 text-[15px] font-semibold leading-none text-page"><span data-unread-count-value></span><span class="sr-only"> unread</span></span>
                                     </span>
                                     <svg class="h-4 w-4 text-muted transition-transform md:hidden" data-mobile-accordion-chevron viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 </button>
@@ -63,8 +64,9 @@
                         <section id="open-items" class="h-full overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_2px_10px_rgba(34,40,30,0.025)]">
                             <div class="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
                                 <button type="button" data-mobile-accordion-toggle aria-controls="todos-content" aria-expanded="false" class="flex w-full items-center justify-between text-left md:cursor-default">
-                                    <span class="flex items-center gap-2.5">
+                                    <span class="flex min-h-7 items-center gap-2.5">
                                         <h3 class="text-[17px] font-semibold tracking-[-0.02em]">To-Do</h3>
+                                        <span data-unread-count="todo" hidden class="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-unread px-2 text-[15px] font-semibold leading-none text-page"><span data-unread-count-value></span><span class="sr-only"> unread</span></span>
                                     </span>
                                     <svg class="h-4 w-4 text-muted transition-transform md:hidden" data-mobile-accordion-chevron viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 </button>

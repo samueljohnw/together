@@ -17,7 +17,7 @@ class ClosedItemController extends Controller
             $item->close($request->user());
         }
 
-        return ItemResource::make($item->load(['latestMessage.author', 'closedBy']));
+        return ItemResource::make($item->load(['latestMessage.author', 'closedBy', 'reads']));
     }
 
     /**
@@ -29,6 +29,6 @@ class ClosedItemController extends Controller
             $item->reopen();
         }
 
-        return ItemResource::make($item->load(['latestMessage.author', 'closedBy']));
+        return ItemResource::make($item->load(['latestMessage.author', 'closedBy', 'reads']));
     }
 }

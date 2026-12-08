@@ -41,17 +41,24 @@ class ItemController extends Controller
         ]);
         $item->creator()->associate($request->user());
         $item->save();
+        $item->markReadBy($request->user());
 
         SendActivityPushNotifications::dispatchAfterResponse($request->user());
 
-        return ItemResource::make($item->load(['latestMessage.author', 'closedBy']))
+        return ItemResource::make($item->load(['latestMessage.author', 'closedBy', 'reads']))
             ->response()
             ->setStatusCode(201);
     }
 
-    public function show(Item $item): ItemResource
+    /**
+     * The item with its conversation. Opening an item is what marks it as read, and the open window keeps
+     * polling this, so messages that arrive while the viewer is looking are read too.
+     */
+    public function show(Request $request, Item $item): ItemResource
     {
-        return ItemResource::make($item->load(['latestMessage.author', 'closedBy', 'messages.author']));
+        $item->markReadBy($request->user());
+
+        return ItemResource::make($item->load(['latestMessage.author', 'closedBy', 'messages.author', 'reads']));
     }
 
     /**
@@ -60,7 +67,7 @@ class ItemController extends Controller
     private function openItems(): Collection
     {
         return Item::open()
-            ->with(['latestMessage.author', 'closedBy'])
+            ->with(['latestMessage.author', 'closedBy', 'reads'])
             ->latest('last_activity_at')
             ->latest('id')
             ->get();

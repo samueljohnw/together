@@ -64,6 +64,16 @@ class Item extends Model
     }
 
     /**
+     * How far each member has read this item.
+     *
+     * @return HasMany<ItemRead, $this>
+     */
+    public function reads(): HasMany
+    {
+        return $this->hasMany(ItemRead::class);
+    }
+
+    /**
      * @param  Builder<Item>  $query
      */
     #[Scope]
@@ -84,6 +94,44 @@ class Item extends Model
     public function isClosed(): bool
     {
         return $this->closed_at !== null;
+    }
+
+    /**
+     * Whether the item has something the viewer has not seen: they have never opened it, or a message has arrived since they last did.
+     */
+    public function isUnreadFor(User $viewer): bool
+    {
+        $read = $this->reads->firstWhere('user_id', $viewer->getKey());
+
+        if ($read === null) {
+            return true;
+        }
+
+        return ($this->latestMessage?->getKey() ?? 0) > ($read->last_read_message_id ?? 0);
+    }
+
+    /**
+     * Record that the member has seen the item and every message posted in it so far.
+     */
+    public function markReadBy(User $reader): void
+    {
+        $this->load(['reads', 'latestMessage']);
+
+        if (! $this->isUnreadFor($reader)) {
+            return;
+        }
+
+        ItemRead::upsert(
+            [[
+                'item_id' => $this->getKey(),
+                'user_id' => $reader->getKey(),
+                'last_read_message_id' => $this->latestMessage?->getKey(),
+            ]],
+            uniqueBy: ['item_id', 'user_id'],
+            update: ['last_read_message_id'],
+        );
+
+        $this->load('reads');
     }
 
     public function close(User $closedBy): void
