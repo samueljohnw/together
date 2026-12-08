@@ -6,4 +6,42 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Backgrounds, darkest to lightest: the page, cards and windows, inset blocks and hover states, neutral badges. */
+    --color-page: #111410;
+    --color-surface: #1b1f1a;
+    --color-subtle: #232822;
+    --color-chip: #2e342c;
+    /* Green-tinted fill: your own chat bubbles and the green badges. */
+    --color-tint: #283424;
+
+    /* Card borders and dividers, then the stronger border around inputs and buttons. */
+    --color-line: #2a2f28;
+    --color-line-strong: #3a4037;
+
+    /* Text, strongest to weakest. */
+    --color-ink: #e9ece5;
+    --color-ink-soft: #c4c9be;
+    --color-muted: #9da497;
+    --color-faint: #80877b;
+    --color-ghost: #676d63;
+
+    /* Sage for text, links and focus; the darker fill sits under white text on primary buttons. */
+    --color-brand: #a5c099;
+    --color-primary: #55704e;
+    --color-primary-hover: #618058;
+    --color-danger: #e88f85;
+
+    /* Member avatars: the signed-in member, then everyone else. */
+    --color-avatar-you: #4b3c2e;
+    --color-avatar-you-ink: #e6cbb1;
+    --color-avatar-them: #44374b;
+    --color-avatar-them-ink: #dcc6e3;
+}
+
+@layer base {
+    /* Tells the browser to draw its own controls (scrollbars, autofill, video controls) dark. */
+    :root {
+        color-scheme: dark;
+    }
 }

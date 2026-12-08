@@ -270,7 +270,7 @@ function buildMediaPreview(attachment, onLoad = null) {
 
     const opener = document.createElement('button');
     opener.type = 'button';
-    opener.className = 'relative block overflow-hidden rounded-xl border border-[#e7e9e2] bg-[#f7f8f5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#819477]';
+    opener.className = 'relative block overflow-hidden rounded-xl border border-line-strong bg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60';
     opener.setAttribute('aria-label', attachment.media === 'video' ? `Play ${attachment.name}` : `View ${attachment.name}`);
     opener.addEventListener('click', () => openMediaViewer(attachment, opener));
 
@@ -280,7 +280,7 @@ function buildMediaPreview(attachment, onLoad = null) {
         video.preload = 'metadata';
         video.muted = true;
         video.playsInline = true;
-        video.className = 'pointer-events-none block max-h-72 min-h-[120px] min-w-[200px] max-w-full bg-[#252923] object-contain';
+        video.className = 'pointer-events-none block max-h-72 min-h-[120px] min-w-[200px] max-w-full bg-black object-contain';
 
         if (onLoad) {
             video.addEventListener('loadedmetadata', onLoad, { once: true });
@@ -307,7 +307,7 @@ function buildMediaPreview(attachment, onLoad = null) {
 
     const download = document.createElement('a');
     download.href = attachment.url;
-    download.className = 'mt-1 block truncate text-[11px] text-[#92988d] hover:text-[#53684d] hover:underline';
+    download.className = 'mt-1 block truncate text-[11px] text-faint hover:text-brand hover:underline';
     download.textContent = `${attachment.name} · ${formatFileSize(attachment.size)} · Download`;
 
     wrapper.append(opener, download);
@@ -320,7 +320,7 @@ function renderChatMessages(container, messages, emptyText) {
 
     if (messages.length === 0) {
         const emptyState = document.createElement('p');
-        emptyState.className = 'py-8 text-center text-[13px] text-[#969b91]';
+        emptyState.className = 'py-8 text-center text-[13px] text-faint';
         emptyState.textContent = emptyText;
         container.append(emptyState);
         return;
@@ -332,7 +332,7 @@ function renderChatMessages(container, messages, emptyText) {
         row.className = `flex gap-2.5 ${isCurrentUser ? 'flex-row-reverse' : ''}`;
 
         const avatar = document.createElement('span');
-        avatar.className = `mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ${isCurrentUser ? 'bg-[#e5d1bf] text-[#715139]' : 'bg-[#e5d9e8] text-[#694e70]'}`;
+        avatar.className = `mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ${isCurrentUser ? 'bg-avatar-you text-avatar-you-ink' : 'bg-avatar-them text-avatar-them-ink'}`;
         avatar.textContent = message.initials;
 
         const content = document.createElement('div');
@@ -342,11 +342,11 @@ function renderChatMessages(container, messages, emptyText) {
         meta.className = `flex items-baseline gap-2 ${isCurrentUser ? 'justify-end' : ''}`;
 
         const author = document.createElement('span');
-        author.className = 'text-[13px] font-semibold text-[#545a51]';
+        author.className = 'text-[13px] font-semibold text-ink-soft';
         author.textContent = message.author;
 
         const time = document.createElement('time');
-        time.className = 'text-[12px] text-[#b0b5ab]';
+        time.className = 'text-[12px] text-faint';
         time.dateTime = message.created_at;
         time.textContent = messageTimeLabel(message.created_at);
 
@@ -359,21 +359,21 @@ function renderChatMessages(container, messages, emptyText) {
         } else if (message.attachment) {
             const attachment = document.createElement('a');
             attachment.href = message.attachment.url;
-            attachment.className = 'mt-1.5 flex items-center gap-3 rounded-xl border border-[#e7e9e2] bg-[#f7f8f5] px-3 py-2.5 text-left hover:bg-[#f1f4ee]';
+            attachment.className = 'mt-1.5 flex items-center gap-3 rounded-xl border border-line-strong bg-subtle px-3 py-2.5 text-left hover:bg-chip';
 
             const fileIcon = document.createElement('span');
-            fileIcon.className = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#71816a]';
+            fileIcon.className = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface text-muted';
             fileIcon.innerHTML = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h7l5 5v12H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3.5v5h5M8.5 13h7m-7 3h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
             const fileInfo = document.createElement('span');
             fileInfo.className = 'min-w-0';
 
             const fileName = document.createElement('span');
-            fileName.className = 'block truncate text-[13px] font-medium text-[#4f5c49]';
+            fileName.className = 'block truncate text-[13px] font-medium text-ink-soft';
             fileName.textContent = message.attachment.name;
 
             const fileSize = document.createElement('span');
-            fileSize.className = 'mt-0.5 block text-[11px] text-[#92988d]';
+            fileSize.className = 'mt-0.5 block text-[11px] text-faint';
             fileSize.textContent = `${message.attachment.type || 'File'} · ${formatFileSize(message.attachment.size)}`;
 
             fileInfo.append(fileName, fileSize);
@@ -381,7 +381,7 @@ function renderChatMessages(container, messages, emptyText) {
             content.append(meta, attachment);
         } else {
             const text = document.createElement('p');
-            text.className = `mt-1.5 whitespace-pre-wrap rounded-xl px-3 py-2 text-left text-[14px] leading-[1.65] ${isCurrentUser ? 'bg-[#f1f4ee] text-[#5f6b58]' : 'bg-[#f7f8f5] text-[#656b62]'}`;
+            text.className = `mt-1.5 whitespace-pre-wrap rounded-xl px-3 py-2 text-left text-[14px] leading-[1.65] ${isCurrentUser ? 'bg-tint text-ink-soft' : 'bg-subtle text-ink-soft'}`;
             text.textContent = message.body;
             content.append(meta, text);
         }
@@ -493,8 +493,8 @@ function initWorkspace(startingItems) {
         row.setAttribute('tabindex', '0');
         row.setAttribute('aria-label', isThread ? `Open ${item.title} chat` : `Open ${item.title}`);
         row.className = isThread
-            ? 'cursor-pointer px-4 py-4 transition hover:bg-[#f8faf6] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#819477]'
-            : 'group flex cursor-pointer gap-3.5 bg-white px-5 py-5 transition hover:bg-[#f8faf6] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#819477] sm:px-6';
+            ? 'cursor-pointer px-4 py-4 transition hover:bg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/60'
+            : 'group flex cursor-pointer gap-3.5 bg-surface px-5 py-5 transition hover:bg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/60 sm:px-6';
 
         const details = document.createElement('div');
         details.className = 'min-w-0 flex-1';
@@ -502,19 +502,19 @@ function initWorkspace(startingItems) {
         const heading = document.createElement('h4');
 
         if (isThread) {
-            heading.className = 'text-[14px] font-medium text-[#4f554d]';
+            heading.className = 'text-[14px] font-medium text-ink-soft';
             heading.textContent = item.title;
         } else {
             const title = document.createElement('span');
-            title.className = 'text-[15px] font-medium leading-5 text-[#343a32]';
+            title.className = 'text-[15px] font-medium leading-5 text-ink';
             title.textContent = item.title;
             heading.append(title);
         }
 
         const preview = document.createElement('p');
         preview.className = isThread
-            ? 'mt-1.5 text-[13px] leading-relaxed text-[#858b81]'
-            : 'mt-1 line-clamp-2 text-[13px] leading-relaxed text-[#858b81]';
+            ? 'mt-1.5 text-[13px] leading-relaxed text-muted'
+            : 'mt-1 line-clamp-2 text-[13px] leading-relaxed text-muted';
         preview.textContent = item.preview ?? (isThread ? 'Start the conversation…' : 'No replies yet');
 
         details.append(heading, preview);
@@ -524,11 +524,11 @@ function initWorkspace(startingItems) {
             footer.className = 'mt-3 flex justify-end';
 
             const label = document.createElement('span');
-            label.className = 'mr-1.5 rounded-full bg-[#f3f4f0] px-2 py-0.5 text-[10px] font-medium text-[#92988d]';
+            label.className = 'mr-1.5 rounded-full bg-chip px-2 py-0.5 text-[10px] font-medium text-muted';
             label.textContent = 'Last response';
 
             const date = document.createElement('time');
-            date.className = 'text-[12px] text-[#a0a49b]';
+            date.className = 'text-[12px] text-faint';
             date.dateTime = item.last_response_at;
             date.textContent = shortDateLabel(item.last_response_at);
 
@@ -834,7 +834,7 @@ function initWorkspace(startingItems) {
 
         if (matches.length === 0) {
             const emptyState = document.createElement('p');
-            emptyState.className = 'px-3 py-4 text-[13px] text-[#858b80]';
+            emptyState.className = 'px-3 py-4 text-[13px] text-muted';
             emptyState.textContent = 'No matching conversations or to-dos.';
             workspaceSearchResults.append(emptyState);
             workspaceSearchResults.hidden = false;
@@ -843,21 +843,21 @@ function initWorkspace(startingItems) {
 
         matches.forEach((item) => {
             const kind = item.kind === 'thread' ? 'Conversation' : 'To-do';
-            const badgeStyles = kind === 'To-do' ? 'bg-[#edf3e9] text-[#657a5b]' : 'bg-[#f1f3ee] text-[#788372]';
+            const badgeStyles = kind === 'To-do' ? 'bg-tint text-brand' : 'bg-chip text-muted';
 
             const result = document.createElement('button');
             result.type = 'button';
-            result.className = 'flex w-full items-start justify-between gap-4 rounded-lg px-3 py-2.5 text-left transition hover:bg-[#f7f8f5] focus:bg-[#f7f8f5] focus:outline-none';
+            result.className = 'flex w-full items-start justify-between gap-4 rounded-lg px-3 py-2.5 text-left transition hover:bg-subtle focus:bg-subtle focus:outline-none';
 
             const text = document.createElement('span');
             text.className = 'min-w-0';
 
             const resultTitle = document.createElement('span');
-            resultTitle.className = 'block truncate text-[14px] font-medium text-[#343a32]';
+            resultTitle.className = 'block truncate text-[14px] font-medium text-ink';
             resultTitle.textContent = item.title;
 
             const resultPreview = document.createElement('span');
-            resultPreview.className = 'mt-0.5 block truncate text-[12px] text-[#92988d]';
+            resultPreview.className = 'mt-0.5 block truncate text-[12px] text-faint';
             resultPreview.textContent = item.preview ?? '';
 
             const kindBadge = document.createElement('span');
@@ -942,24 +942,24 @@ function initClosedItems(closedItems) {
     function buildCard(item) {
         const card = document.createElement('article');
         card.dataset.closedItem = String(item.id);
-        card.className = 'flex cursor-pointer items-start gap-3.5 px-5 py-4 transition hover:bg-[#f7f8f5] focus:bg-[#f7f8f5] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#819477] sm:px-6';
+        card.className = 'flex cursor-pointer items-start gap-3.5 px-5 py-4 transition hover:bg-subtle focus:bg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/60 sm:px-6';
         card.setAttribute('role', 'button');
         card.setAttribute('tabindex', '0');
         card.setAttribute('aria-label', `Open ${item.title}`);
 
         const check = document.createElement('span');
-        check.className = 'mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#e4ecdf] text-[#66805d]';
+        check.className = 'mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-tint text-brand';
         check.innerHTML = '<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
         const details = document.createElement('div');
         details.className = 'min-w-0 flex-1';
 
         const title = document.createElement('h3');
-        title.className = 'text-[14px] font-medium text-[#51584e]';
+        title.className = 'text-[14px] font-medium text-ink-soft';
         title.textContent = item.title;
 
         const meta = document.createElement('p');
-        meta.className = 'mt-1 text-[12px] text-[#a0a49b]';
+        meta.className = 'mt-1 text-[12px] text-faint';
         meta.textContent = `${item.kind === 'thread' ? 'Thread' : 'To-do'} · ${closedMeta(item)}`;
 
         details.append(title, meta);
@@ -1028,7 +1028,7 @@ function initClosedItems(closedItems) {
 
         if (messages.length === 0) {
             const empty = document.createElement('p');
-            empty.className = 'rounded-xl bg-[#f7f8f5] px-4 py-3 text-[13px] leading-relaxed text-[#747b71]';
+            empty.className = 'rounded-xl bg-subtle px-4 py-3 text-[13px] leading-relaxed text-muted';
             empty.textContent = 'No conversation history for this item.';
             closedDetailHistory.append(empty);
             return;
@@ -1036,17 +1036,17 @@ function initClosedItems(closedItems) {
 
         messages.forEach((message) => {
             const entry = document.createElement('article');
-            entry.className = 'rounded-xl bg-[#f7f8f5] px-4 py-3';
+            entry.className = 'rounded-xl bg-subtle px-4 py-3';
 
             const header = document.createElement('div');
             header.className = 'flex items-baseline justify-between gap-3';
 
             const author = document.createElement('span');
-            author.className = 'text-[12px] font-semibold text-[#545a51]';
+            author.className = 'text-[12px] font-semibold text-ink-soft';
             author.textContent = message.author;
 
             const time = document.createElement('time');
-            time.className = 'text-right text-[11px] text-[#a0a49b]';
+            time.className = 'text-right text-[11px] text-faint';
             time.dateTime = message.created_at;
             time.textContent = messageTimeLabel(message.created_at);
 
@@ -1058,12 +1058,12 @@ function initClosedItems(closedItems) {
             } else if (message.attachment) {
                 const link = document.createElement('a');
                 link.href = message.attachment.url;
-                link.className = 'mt-1.5 block text-[13px] font-medium text-[#53684d] underline-offset-2 hover:underline';
+                link.className = 'mt-1.5 block text-[13px] font-medium text-brand underline-offset-2 hover:underline';
                 link.textContent = `${message.attachment.name} (${formatFileSize(message.attachment.size)})`;
                 entry.append(link);
             } else {
                 const body = document.createElement('p');
-                body.className = 'mt-1.5 whitespace-pre-wrap text-[13px] leading-relaxed text-[#656b62]';
+                body.className = 'mt-1.5 whitespace-pre-wrap text-[13px] leading-relaxed text-ink-soft';
                 body.textContent = message.body;
                 entry.append(body);
             }
@@ -1125,10 +1125,10 @@ accountTabs.forEach((tab) => {
         accountTabs.forEach((accountTab) => {
             const isActive = accountTab === tab;
             accountTab.setAttribute('aria-selected', String(isActive));
-            accountTab.classList.toggle('border-[#6f8f62]', isActive);
-            accountTab.classList.toggle('text-[#53684d]', isActive);
+            accountTab.classList.toggle('border-brand', isActive);
+            accountTab.classList.toggle('text-brand', isActive);
             accountTab.classList.toggle('border-transparent', !isActive);
-            accountTab.classList.toggle('text-[#92988d]', !isActive);
+            accountTab.classList.toggle('text-faint', !isActive);
         });
 
         accountPanels.forEach((panel) => {

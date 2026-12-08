@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Live updates:** the workspace polls `GET /items` and the open item (`GET /items/{id}`) every 5 seconds while the tab is visible. There are no websockets.
 - **Push:** Web Push (VAPID; `php artisan together:push-keys`, env `TOGETHER_VAPID_*`). Subscriptions belong to a user. `SendActivityPushNotifications` is dispatched *after the response* (no queue worker needed) whenever an item or message is created, and notifies only the other members' devices. `public/sw.js` shows a generic notification (no payload).
 - The JS finds DOM elements through `data-*` hooks. In the item windows, `data-todo-close`/`data-thread-close` (the ✕) dismiss the window, while `data-*-close-item` (the "Close" text button) closes the item. Keep these hooks in sync when you edit the Blade markup.
-- Styling is Tailwind v4 (CSS-first config in `resources/css/app.css` via `@theme`; there is no `tailwind.config.js`).
+- Styling is Tailwind v4 (CSS-first config in `resources/css/app.css` via `@theme`; there is no `tailwind.config.js`). The app is dark-only. Its palette is the set of named colours in that `@theme` block (`bg-page`, `bg-surface`, `text-ink`, `border-line`, `text-brand`, …); use those instead of hex values, in both the Blade views and the class strings in `app.js`.
 
 ## Commands
 

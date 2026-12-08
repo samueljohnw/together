@@ -1,5 +1,5 @@
 {{-- Full-screen viewer for image and video attachments. Driven by openMediaViewer() in resources/js/app.js. --}}
-<div data-media-viewer hidden class="fixed inset-0 z-[60] flex-col bg-[#161915]/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="media-viewer-title">
+<div data-media-viewer hidden class="fixed inset-0 z-[60] flex-col bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="media-viewer-title">
     <header class="flex shrink-0 items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <div class="min-w-0">
             <h2 id="media-viewer-title" data-media-viewer-title class="truncate text-[14px] font-medium text-white"></h2>
